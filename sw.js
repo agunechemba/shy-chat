@@ -1,4 +1,4 @@
-const CACHE = 'shy-chat-v2';
+const CACHE = 'shy-chat-v3';
 const CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const FILES = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', CDN];
 

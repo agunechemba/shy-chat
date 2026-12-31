@@ -43,6 +43,11 @@ header strong{flex:1;overflow-wrap:anywhere}
 h1{color:var(--mine)}
 footer{text-align:center;flex:none;font-size:14px}
 footer a{color:var(--mine);display:inline-block;padding:6px 12px}
+.msg button{display:block;margin-left:auto;background:none;color:inherit;border:0;padding:4px 0 0 16px;min-height:32px;font-size:13px;font-weight:600;opacity:.75}
+.msg .quote{margin:0 0 6px;padding:4px 10px;text-align:left;border-left:3px solid;border-radius:6px;background:#0003;opacity:1;font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg.flash{outline:3px solid var(--ink)}
+#replying{display:flex;gap:8px;align-items:center;border-left:3px solid var(--mine);padding-left:10px}
+#replying span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 </style>
 </head>
 <body>
@@ -64,6 +69,7 @@ footer a{color:var(--mine);display:inline-block;padding:6px 12px}
   <div id="log" aria-live="polite"></div>
   <p class="note" id="hint" role="status" hidden></p>
   <div id="preview" hidden></div>
+  <div id="replying" hidden><span></span><button type="button" id="noReply" class="alt">Cancel</button></div>
   <form id="send">
     <button type="button" id="pic" class="alt" aria-label="Attach image">📷</button>
     <input type="file" id="file" accept="image/*" hidden>
