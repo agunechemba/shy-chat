@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>shy-chat</title>
+<meta name="theme-color" content="#06210f">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#06210f;--panel:#10381f;--ink:#f2f7e9;--mute:#a8c4ab;--mine:#ffd60a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;height:100dvh;overflow:hidden}
+[hidden]{display:none!important}
+main{max-width:600px;height:100%;margin:auto;display:flex;flex-direction:column;gap:12px;
+padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#join{justify-content:safe center;overflow-y:auto}
+input,button{font:inherit;border:0;border-radius:22px;padding:10px 16px;min-height:44px}
+input{background:var(--panel);color:var(--ink);min-width:0}
+button{background:var(--mine);color:var(--bg);font-weight:600;cursor:pointer;touch-action:manipulation}
+button.alt{background:var(--panel);color:var(--ink)}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+form{display:grid;gap:8px}
+header,#send{display:flex;gap:8px;align-items:center}
+header strong{flex:1;overflow-wrap:anywhere}
+#send input[type=text]{flex:1}
+#send button{flex:none;padding-inline:14px}
+#mic.on{background:#ff8a80;color:var(--bg)}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.msg{background:var(--panel);padding:8px 14px;border-radius:18px 18px 18px 4px;max-width:85%;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
+.me{background:var(--mine);color:var(--bg);align-self:flex-end;border-radius:18px 18px 4px 18px}
+.msg img{display:block;max-width:100%;max-height:45dvh;border-radius:10px}
+.msg audio{display:block;width:240px;max-width:100%}
+.note,small{color:var(--mute);font-size:13px}
+.msg small{display:block;color:inherit;opacity:.75}
+#preview{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#preview img{max-height:80px;max-width:60%;border-radius:10px}
+#preview audio{flex:1;min-width:0}
+h1{color:var(--mine)}
+footer{text-align:center;flex:none;font-size:14px}
+footer a{color:var(--mine);display:inline-block;padding:6px 12px}
+</style>
+</head>
+<body>
+<main id="join">
+  <h1>shy-chat</h1>
+  <p class="note">Messages aren't saved. Leave and they're gone.</p>
+  <form id="joinForm">
+    <input id="name" aria-label="Your name" placeholder="Your name" maxlength="20" required>
+    <input id="room" aria-label="Room code" placeholder="Room code" maxlength="40" autocapitalize="none" required>
+    <button id="joinBtn">Join room</button>
+  </form>
+  <button id="install" class="alt" hidden>Install app</button>
+  <p class="note" id="status" role="status"></p>
+  <footer><a href="https://chat.whatsapp.com/DHz4JB9D1FF1iREzSLNFUL" target="_blank" rel="noopener noreferrer">Join the developer group</a></footer>
+</main>
+
+<main id="chat" hidden>
+  <header><strong id="title"></strong><small id="count"></small><button id="leave" class="alt">Leave</button></header>
+  <div id="log" aria-live="polite"></div>
+  <p class="note" id="hint" role="status" hidden></p>
+  <div id="preview" hidden></div>
+  <form id="send">
+    <button type="button" id="pic" class="alt" aria-label="Attach image">📷</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <button type="button" id="mic" class="alt" aria-label="Record voice note">🎤</button>
+    <input type="text" id="text" aria-label="Message" placeholder="Message" maxlength="500" autocomplete="off" enterkeyhint="send">
+    <button id="sendBtn">Send</button>
+  </form>
+  <footer><a href="https://chat.whatsapp.com/DHz4JB9D1FF1iREzSLNFUL" target="_blank" rel="noopener noreferrer">Join the developer group</a></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
